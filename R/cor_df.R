@@ -148,10 +148,10 @@ rplot.cor_df <- function(rdf,
     if (!legend) theme(legend.position = "none")
   )
 
-  ggplot(pd, aes_string(
-    x = "x", y = "y", color = "r",
-    size = "size", alpha = "size",
-    label = "label"
+  ggplot(pd, aes(
+    x = .data$x, y = .data$y, color = .data$r,
+    size = .data$size, alpha = .data$size,
+    label = .data$label
   )) +
     plot_
 
@@ -276,7 +276,7 @@ network_plot.cor_df <- function(rdf,
         data = paths,
         aes(
           x = x, y = y, xend = xend, yend = yend,
-          alpha = proximity, size = proximity,
+          alpha = proximity, linewidth = proximity,
           colour = proximity * sign
         )
       )
@@ -286,13 +286,13 @@ network_plot.cor_df <- function(rdf,
         data = paths,
         aes(
           x = x, y = y, xend = xend, yend = yend,
-          alpha = proximity, size = proximity,
+          alpha = proximity, linewidth = proximity,
           colour = proximity * sign
         )
       )
     },
     scale_alpha(limits = c(0, 1)),
-    scale_size(limits = c(0, 1)),
+    scale_linewidth(limits = c(0, 1)),
     scale_colour_gradientn(limits = legend_range, colors = colours),
     # Plot the points
     geom_point(
@@ -330,7 +330,7 @@ network_plot.cor_df <- function(rdf,
     ),
     # Theme and legends
     theme_void(),
-    guides(size = "none", alpha = "none"),
+    guides(linewidth = "none", alpha = "none"),
     if (legend != "none") labs(colour = NULL),
     if (legend == "none") theme(legend.position = "none")
   )
@@ -391,7 +391,7 @@ autoplot.cor_df <- function(object, ...,
   object <- dplyr::filter(object, !is.na(r))
 
   res <- ggplot2::ggplot(object, ggplot2::aes(x, y, fill = r)) +
-    ggplot2::geom_tile(color = "white", size = 0.5) +
+    ggplot2::geom_tile(color = "white", linewidth = 0.5) +
     ggplot2::scale_fill_gradient2(
       low = low, mid = mid, high = high, breaks = seq(-1, 1, by = 0.2),
       limits = c(-1, 1)

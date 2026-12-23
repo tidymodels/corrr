@@ -19,7 +19,7 @@ Depends:
     R (>= 3.4)
 Imports: 
     dplyr (>= 1.0.0),
-    ggplot2 (>= 2.2.0),
+    ggplot2 (>= 3.4.0),
     ggrepel (>= 0.6.5),
     glue (>= 1.4.2),
     purrr (>= 0.2.2),
